@@ -1,0 +1,3 @@
+import {NodeIO} from '@gltf-transform/core'; import {EXTMeshoptCompression,KHRMeshQuantization} from '@gltf-transform/extensions'; import {meshopt,weld,dedup} from '@gltf-transform/functions'; import {MeshoptEncoder} from 'meshoptimizer';
+await MeshoptEncoder.ready; const io=new NodeIO().registerExtensions([EXTMeshoptCompression,KHRMeshQuantization]).registerDependencies({'meshopt.encoder':MeshoptEncoder});
+const d=await io.read('../out/ship_raw.glb'); await d.transform(meshopt({encoder:MeshoptEncoder,level:'medium',quantizePosition:16,quantizeNormal:8,quantizeTexcoord:14})); await io.write('../out/ship.glb',d); 

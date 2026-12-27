@@ -1,0 +1,110 @@
+[
+ {
+  "n": "Suspended pool",
+  "w": "Billed as the first suspended infinity pool at sea, 70 to 90 feet above the water",
+  "src": [
+   "Royal Caribbean",
+   "https://www.royalcaribbean.com/guides/the-ultimate-family-vacation-pools-on-icon-of-the-seas"
+  ],
+  "at": [
+   -0.5,
+   2.2,
+   0
+  ],
+  "look": [
+   -11,
+   0,
+   0.0
+  ]
+ },
+ {
+  "n": "The DJ",
+  "w": "Live through the day, facing the pool",
+  "src": [
+   "Royal Caribbean",
+   "https://www.royalcaribbean.com/guides/the-ultimate-family-vacation-pools-on-icon-of-the-seas"
+  ],
+  "at": [
+   2.4,
+   0.9,
+   0
+  ],
+  "look": [
+   5.4,
+   0,
+   1.25
+  ]
+ },
+ {
+  "n": "Daybeds",
+  "w": "On rising terraces, after the beach clubs of Mykonos and Mallorca",
+  "src": [
+   "Royal Caribbean",
+   "https://www.royalcaribbean.com/guides/the-ultimate-family-vacation-pools-on-icon-of-the-seas"
+  ],
+  "at": [
+   8.6,
+   0,
+   0.5
+  ],
+  "look": [
+   8.2,
+   3.0,
+   0.95
+  ]
+ },
+ {
+  "n": "The bar",
+  "w": "It wraps round the top of the terraces",
+  "src": [
+   "Royal Caribbean",
+   "https://www.royalcaribbean.com/guides/the-ultimate-family-vacation-pools-on-icon-of-the-seas"
+  ],
+  "at": [
+   13.6,
+   1.2,
+   1.5
+  ],
+  "look": [
+   15.6,
+   3.6,
+   2.8
+  ]
+ },
+ {
+  "n": "Hot tubs",
+  "w": "Two of them, one on each side",
+  "src": [
+   "Royal Caribbean",
+   "https://www.royalcaribbean.com/guides/the-ultimate-family-vacation-pools-on-icon-of-the-seas"
+  ],
+  "at": [
+   -1.0,
+   -10.6,
+   0
+  ],
+  "look": [
+   1.6,
+   -11.4,
+   0.55
+  ]
+ },
+ {
+  "n": "Over the wake",
+  "w": "180 degrees of sea, for adults only",
+  "src": [
+   "Royal Caribbean",
+   "https://www.royalcaribbean.com/guides/the-ultimate-family-vacation-pools-on-icon-of-the-seas"
+  ],
+  "at": [
+   -9.4,
+   8.5,
+   0
+  ],
+  "look": [
+   -24,
+   12.5,
+   1.35
+  ]
+ }
+]

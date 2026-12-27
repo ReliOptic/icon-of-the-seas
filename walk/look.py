@@ -1,0 +1,5 @@
+# a quick look with real light: look.py ROOM name=x,y,z:x,y,z:fov ... W SPP
+import sys,importlib,time; from rk import *
+import rk; NAME=sys.argv[1]; w=int(sys.argv[-2]); spp=int(sys.argv[-1]); rm=importlib.import_module('r_'+NAME); clear(); B=rm.build(); load(B,'s',mats=cyc); furnish(); rm.lights(); sc=bpy.context.scene; print('faces',sum(len(d['F']) for d in B.m.values()),flush=True)
+for a in sys.argv[2:-2]:
+    n,q=a.split('='); p,l,f=q.split(':'); p=[float(x) for x in p.split(',')]; l=[float(x) for x in l.split(',')]; t=time.time(); cam(p,l,float(f),res=(w,int(w*.75))); cycles(spp); sc.cycles.max_bounces=5; sc.cycles.transparent_max_bounces=24; sc.cycles.adaptive_threshold=.08; sc.cycles.sample_clamp_indirect=6; sc.cycles.caustics_reflective=False; sc.cycles.caustics_refractive=False; sc.cycles.use_light_tree=True; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=float(os.environ.get('EXP','0')); render(W+f'out/c_{NAME}_{n}.png'); print('shot',n,round(time.time()-t),'s',flush=True)

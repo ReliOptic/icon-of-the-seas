@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="tiffin-mode" content="play">
+<meta name="theme-color" content="#6c788c">
+<title>Icon of the Seas</title>
+<meta name="description" content="Icon of the Seas as a 3D model: turn the ship, choose a deck, walk through its rooms.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+<script type="application/json" id="tiffin-keep">{"url":"https://www.ndbc.noaa.gov/data/latest_obs/42056.txt","gives":["Caribbean swell"],"pick":["body~Swell:~1","body~Swell:~4","body~Swell:~7"],"into":{"sea.ft":"body~Swell:~1","sea.sec":"body~Swell:~4","sea.from":"body~Swell:~7"},"every":1800}</script>
+<link rel="stylesheet" href="app.css">
+<style>body{font-family:Inter,system-ui,-apple-system,sans-serif}</style>
+</head>
+<!-- The people are from Microsoft Rocketbox, MIT License. Copyright (c) 2020 Microsoft.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. -->
+<body data-at="out">
+<main id="stage">
+  <picture id="still"><source media="(max-aspect-ratio: 11/20)" srcset="still/p.webp"><source media="(max-aspect-ratio: 1/1)" srcset="still/d.webp"><img src="still/w.webp" alt="Icon of the Seas at sea at dusk, its cabin windows lit"></picture>
+  <canvas id="c" aria-label="Icon of the Seas, a 3D model that turns under the hand" tabindex="0"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+  <svg id="dims" aria-hidden="true"></svg>
+  <div id="pins"></div>
+  <header id="head"><h1 id="title">Icon of the Seas</h1><p id="line"><button id="figs" type="button">1,196 ft 8 in from bow to stern</button></p></header>
+  <nav id="lift" aria-label="Decks"></nav>
+  <div id="foot">
+    <button id="back" type="button" aria-label="Back to the ship"><svg viewBox="0 0 132 32" width="132" height="32" aria-hidden="true"><path id="hullshape" d=""/><circle id="here" r="4" cx="66" cy="16"/></svg></button>
+    <button id="hour" type="button" aria-label="Dusk"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><defs><clipPath id="above"><rect x="0" y="0" width="24" height="16.5"/></clipPath></defs><g clip-path="url(#above)"><circle id="sun" cx="12" cy="16" r="5"/></g><path id="moon" d="M15.6 11.9A5.4 5.4 0 0 1 9.1 5.4a5.4 5.4 0 1 0 6.5 6.5Z"/><path class="ln" d="M1.75 17.5h20.5M6 21h12"/></svg></button>
+    <button id="sound" type="button" aria-label="Sound" aria-pressed="true" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="ln" d="M4 10v4h3l4.25 3.5v-11L7 10Z"/><path class="ln wave" d="M14.75 9.25a4 4 0 0 1 0 5.5M17.25 6.75a7.5 7.5 0 0 1 0 10.5"/></svg></button>
+  </div>
+  <section id="sheet" aria-label="Figures" hidden><div class="in"><dl><div><dt>Guests</dt><dd>5,610</dd></div><div><dt>Most guests</dt><dd>7,600</dd></div><div><dt>Crew</dt><dd>2,350</dd></div><div><dt>Gross tonnage</dt><dd>248,663</dd></div><div><dt>Decks</dt><dd>20</dd></div><div><dt>Speed</dt><dd>22 knots</dd></div><div><dt>Pools</dt><dd>7</dd></div><div><dt>Waterslides</dt><dd>6</dd></div><div><dt>First voyage</dt><dd>Jan 27, 2024</dd></div></dl><a class="go" href="https://www.royalcaribbean.com/cruise-ships/icon-of-the-seas">Sailings at royalcaribbean.com</a><p class="src">An independent 3D model drawn in code from public photographs and deck plans, not affiliated with Royal Caribbean. Rooms are our own reading of the real ones, down to the shelves. Figures from <a href="https://en.wikipedia.org/wiki/Icon_of_the_Seas">Wikipedia</a> and <a href="https://www.cruisemapper.com/ships/Icon-Of-The-Seas-2110">CruiseMapper</a>, the swell from <a href="https://www.ndbc.noaa.gov/station_page.php?station=42056">NOAA buoy 42056</a>. Plants and furniture from <a href="https://polyhaven.com">Poly Haven</a>, people from <a href="https://github.com/microsoft/Microsoft-Rocketbox">Microsoft Rocketbox</a>, recordings from <a href="https://freesound.org">Freesound</a>.</p></div></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

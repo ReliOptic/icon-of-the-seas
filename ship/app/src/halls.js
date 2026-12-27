@@ -1,0 +1,50 @@
+import PEARL_STOPS from './stops/pearl.json'; import AQUA_STOPS from './stops/aqua.json'; import AQUA from './who/aqua.json'; import CABIN_STOPS from './stops/cabin.json';
+import PARK_STOPS from './stops/park.json'; import PARK from './who/park.json'; import PARK_WAYS from './ways/park.json'; import BAY_STOPS from './stops/bay.json'; import BAY from './who/bay.json'; import BAY_WAYS from './ways/bay.json'; import SURF_STOPS from './stops/surf.json'; import SURF from './who/surf.json'; import SURF_WAYS from './ways/surf.json'; import HIDE_STOPS from './stops/hide.json'; import HIDE from './who/hide.json'; import HIDE_WAYS from './ways/hide.json'; import THRILL_STOPS from './stops/thrill.json'; import THRILL from './who/thrill.json'; import THRILL_WAYS from './ways/thrill.json';
+// what a walked place needs besides its files: where reflections are taken, who is there; ship metres (x bow, y port, z up)
+const F=['f01','f02','f03','f08','f17'], M=['m01','m08','m09','m11','m14'], cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+const W=[1,1,1], C={coral:[1,.42,.34],sky:[.42,.68,.95],white:[1.5,1.48,1.42],navy:[.12,.17,.33],sun:[1.1,.78,.25],mint:[.5,.85,.68],sand:[.95,.82,.62],rose:[.95,.55,.62],teal:[.12,.5,.52],ink:[.16,.16,.18]};
+const st=(a,c,x,y,r,z=0,t=W,s=1)=>({a,c:a[0]+'_'+c,at:[x,y,z],r,t,s});
+const sit=(a,c,x,y,rot,z=0,t=W)=>({a,c:a[0]+'_'+c,at:[x,y,z],r:rot-90,t,s:1});
+const go=(a,c,way,t0,t=W,s=1)=>({a,c:a[0]+'_'+c,way,t0,v:({f_walk:1.33,f_stroll:.93,m_walk:1.35,m_stroll:.70})[a[0]+'_'+c],t,s});
+const D6=3.6, Y0=-3.4, Y1=4.2, steps=y=>{ const i=cl(Math.ceil((y-Y0)/(Y1-Y0)*22-.02),0,22); return i*D6/22; };
+// two ways round the promenade, one on each side of the pearl, and one up the stair and back
+const LOOP=[[31,-9.2],[30.4,-5.5],[20.6,-5.5],[18.6,-9.6],[14.6,-9.8],[8,-11.4],[1,-11.4],[-7,-11.9],[-14.6,-9.8],[-17.6,-6.6],[-23.0,-6.6],[-23.6,-11.6],[-18,-12.4],[-13.4,-14.7],[-4,-15],[4,-15],[13.4,-14.5],[18,-13.1],[30.2,-12.9],[31,-9.2]];
+const PEARL=[
+ // on the stair and at its foot, where people stop for a picture
+ st('f01','text',1.5,-9.8,96), st('m08','idle',.9,-5.6,262,0,C.sky), st('f17','talk2',1.75,-5.2,250), st('f02','listen',-2.0,-1.2,300,steps(-1.2)), st('m01','talk',-1.35,-1.9,120,steps(-1.9)), st('m09','drink',2.1,1.1,250,steps(1.1),C.white), st('f08','text',1.5,1.6,200,steps(1.6),C.coral),
+ st('m14','idle',-3.3,-8.4,40), st('f03','talk',-2.5,-7.7,222), st('m11','listen',-3.4,-7.2,330,0,C.teal),
+ st('f03','talk2',-.95,-6.7,80,0,C.white), st('m14','listen',-.15,-6.9,200,0,C.navy), st('f08','drink',-.5,-7.6,95), st('m11','drink',3.6,-6.9,215,0,C.coral), st('f02','talk',3.1,-7.7,35,0,C.white), st('m01','text',4.3,-8.2,150,0,C.sand),
+ st('f17','idle',.75,-.5,268,steps(-.5),C.sun), st('m08','talk2',1.2,-2.9,150,steps(-2.9),C.white), st('f03','listen',.55,-3.0,20,steps(-3.0),C.teal), st('m09','idle',-1.2,2.6,270,steps(2.6),C.sky), st('f01','talk',-1.9,2.9,250,steps(2.9),C.white),
+ st('m01','idle',-1.2,5.6,95,D6,C.navy), st('f02','talk2',-.5,5.9,200,D6,C.coral), st('m14','drink',.6,6.4,80,D6,C.white), st('f17','listen',1.5,5.7,150,D6), st('m08','text',-2.2,6.6,60,D6,C.sand),
+ st('f08','idle',-9.4,-6.8,60,0,C.white), st('m09','talk',-8.9,-6.0,240,0,C.coral), sit('f01','sit',-20.6+1.3*Math.cos(-.6),-9.2+1.3*Math.sin(-.6),56,0,C.sky), sit('m11','sit',-20.6+1.3*Math.cos(-1.3),-9.2+1.3*Math.sin(-1.3),16,0,C.white), sit('f03','sit',16.9+1.3*Math.cos(3.6),-6.4+1.3*Math.sin(3.6),296,0,C.coral), sit('m14','sit',16.9+1.3*Math.cos(4.3),-6.4+1.3*Math.sin(4.3),336,0,C.sand), sit('f08','sit',34.2+1.3*Math.cos(3.1),-9.2+1.3*Math.sin(3.1),268,0,C.rose), sit('m08','sit',-20.4+1.3*Math.cos(-1.2),-4+1.3*Math.sin(-1.2),21,0,C.navy), st('f01','listen',2.6,-13.0,110,0,C.sky), st('m11','text',5.0,-12.4,130,0,C.white),
+ // between the pearl and the bar
+ st('m08','talk2',7.4,-9.2,140,0,C.navy), st('f08','listen',6.6,-8.5,318,0,C.sun), st('m01','drink',6.2,-9.5,30,0,C.mint), st('f02','idle',-8.8,-10.4,20,0,C.rose), st('m09','text',-9.6,-9.6,300),
+ st('f03','drink',12.6,-15.6,170,0,C.white), st('m14','talk',13.4,-16.3,140,0,C.sand), st('f17','idle',24.5,-15.8,250), st('m11','text',-22.5,-15.2,70), st('f01','talk2',-23.4,-14.4,300,0,C.teal),
+ // seated on deck 5
+ sit('m09','sit',-18.4,-18.8,299), sit('f02','sit',-20.3,-18.7,52,0,C.white), sit('f17','sit',-14.7,-18.7,272,0,C.sky), sit('m01','sit',-16.1,-20.1,171), sit('f08','sit',-12.5,-18.8,47,0,C.rose), sit('m14','sit',-10.5,-19.2,276,0,C.white), sit('m08','sit',-8.8,-18.1,53), sit('f03','sit',-7.0,-18.3,306,0,C.mint),
+ sit('f01','sit',8.6,-20.2,280,0,C.sun), sit('m11','sit',7.4,-20.4,88), sit('m08','sit',11.3,-18.9,292,0,C.coral), sit('f17','sit',17.1,-18.9,313,0,C.white), sit('m09','sit',16.0,-19.3,106,0,C.sand), sit('f02','sit',-34,-17.3,292), sit('m01','sit',-35.2,-17.9,106,0,C.teal),
+ // upstairs
+ st('f08','talk',9.6,-17.1,240,D6), st('m08','listen',8.8,-17.8,60,D6,C.white), st('f03','text',4.4,-15.9,100,D6,C.teal), st('m11','idle',-5.2,-15.9,78,D6), st('f01','drink',-6.0,-15.8,60,D6,C.white), st('m14','talk2',10.0,3.6,120,D6), st('f02','idle',9.4,4.4,300,D6,C.coral),
+ sit('f17','sit',14.2,8.0,293,D6), sit('m01','sit',12.3,8.2,63,D6,C.sky), sit('m09','sit',18.0,6.8,302,D6), sit('f03','sit',16.0,6.9,55,D6,C.sun), sit('f08','sit',-16.2,2.8,293,D6,C.sky), sit('m08','sit',-18.1,3.0,59,D6,C.sand),
+ // on their way
+ go('f08','walk',LOOP,4), go('m01','walk',LOOP,5.1,C.navy), go('f01','stroll',LOOP,30,C.white), go('m14','walk',LOOP,48), go('f03','walk',LOOP,66,C.rose), go('m09','walk',LOOP,82), go('f17','stroll',LOOP,99,C.coral), go('f02','walk',LOOP,112), go('m11','stroll',LOOP,20,C.white),
+];
+// passers-by, spread along a loop
+const pass=(ways,list)=>list.map(([a,c,w,t,k])=>go(a,c,ways[w],t,C[k]||W)), F1=(x,y,z)=>z;
+const deck=(k,sea,hour,sun,box,at)=>({sky:{k,sea,hour,sun},cubes:[{at,lo:box[0],hi:box[1]}],pick:()=>[0,0],floor:F1});
+// the people who work there, and those at the tables inside
+const PARK_IN=[['m11','talk',-20.25,-10.85,0,90,'white'],['m08','look',-17.05,-10.85,0,90,'white'],['m01','idle',-13.85,-10.85,0,90,'white'],['f02','idle',-6.6,-9.95,0,90,'navy'],['m14','talk',-4.9,10.65,0,-90,'sand'],['f08','idle',-7.6,10.6,0,-90,'mint'],['f17','idle',2.1,9.75,0,-90,'white'],['f03','listen',12.3,9.7,.22,-90,'rose'],['m08','sit',9.62,10.4,.22,0,'ink'],['m11','sit',14.98,10.4,.22,180,'white'],
+ ['m09','sit',-16.5,10.38,0,-90,'navy'],['f01','sit',-17.1,10.38,0,-90,'coral'],['m01','sit',-18.9,10.38,0,-90,'white'],['f08','sit',-20.9,10.38,0,-90,'teal'],['f02','sit',20.6,10.4,0,-90,'rose'],['m14','sit',21.15,10.4,0,-90,'ink'],['f17','sit',22.6,10.4,0,-90,'white']];
+const SURF_IN=[['m08','look',14.6,-10.75,0,90,'white'],['f01','idle',16.6,-10.75,0,90,'white'],['m14','idle',23.2,11.95,0,-90,'white'],['f08','talk',26.4,11.95,0,-90,'white'],['f02','sit',24.1,-11.45,0,90,'sun'],['m09','sit',24.7,-11.45,0,90,'sky'],['m01','idle',14.0,11.15,0,-90,'sun']];
+const crowd=L=>L.map(([a,c,x,y,z,r,t])=>st(a,c,x,y,r,z,C[t]||W)), all=()=>[0,0];
+export const HALLS={
+ park:{...deck(6.2,-33,'day',[34,64],[[-27.5,-8.6,0],[27.5,8.6,31]],[-14,0,2.2]),people:[...crowd(PARK.concat(PARK_IN)),...pass(PARK_WAYS,[['f08','stroll',0,6,'white'],['m01','stroll',0,8,'sky'],['f17','walk',0,38,'coral'],['m09','walk',0,62,'navy'],['f01','stroll',0,88,'sun'],['m14','stroll',0,118,'']])],exp:2.0,seen:.32,start:{at:[-20,-.6,0],look:[-9,.6,2.0]},stops:PARK_STOPS},
+ surf:{...deck(2.6,-20.5,'day',[-150,74],[[-90,-9.4,0],[31,9.4,40]],[-6,-1,2.4]),water:[.10,.52,.62],wash:[4,4.2,4.4],wet:['pooltl'],people:[...crowd(SURF.concat(SURF_IN)),...pass(SURF_WAYS,[['f03','stroll',0,4,'white'],['m08','stroll',0,6,'sand'],['f02','walk',0,30,'mint'],['m11','walk',0,52,'coral'],['f17','stroll',0,80,'sun'],['m01','walk',0,99,'navy']])],exp:1.05,start:{at:[13.4,-1.6,0],look:[2.2,.2,2.6]},stops:SURF_STOPS},
+ bay:{...deck(2.2,-40.5,'day',[-58,52],[[-26,-15.4,0],[28,15.4,60]],[-2,-8,2.2]),water:[.10,.50,.62],wash:[3,3.2,3.3],wet:['pooltl'],people:[...crowd(BAY),...pass(BAY_WAYS,[['f01','stroll',0,5,'white'],['m09','stroll',0,7,'sky'],['f08','walk',0,40,'coral'],['m14','walk',0,66,'navy'],['f02','stroll',0,96,'sun']])],exp:1,start:{at:[-17,-7.9,0],look:[8,2.5,1.6]},stops:BAY_STOPS},
+ hide:{...deck(1.9,-40.5,'gold',[180,6.5],[[-60,-40,0],[20.4,40,60]],[1,0,2.0]),water:[.06,.22,.34],wash:[1.6,1.3,1.1],people:[...crowd(HIDE),...pass(HIDE_WAYS,[['f17','stroll',0,5,'white'],['m11','stroll',0,7,'sand'],['f03','stroll',0,46,'coral']])],exp:1.25,start:{at:[9.1,-4.9,1.0],look:[-9,-2,1.0]},stops:HIDE_STOPS},
+ thrill:{...deck(2.2,-43.9,'day',[128,43],[[-60,-60,0],[33,60,60]],[-6,0,2.4]),water:[.12,.45,.60],wash:[3,3.2,3.3],people:[...crowd(THRILL),...pass(THRILL_WAYS,[['m01','walk',0,4,'coral'],['f08','walk',0,6,'white'],['m08','stroll',0,38,'sky'],['f17','walk',0,60,'sun'],['m14','walk',0,82,'mint'],['f01','stroll',1,10,'rose'],['m09','stroll',1,30,'']])],exp:1,start:{at:[-13,-1.2,0],look:[6,-10,4.4]},stops:THRILL_STOPS},
+ aqua:{sky:{k:1.6,sea:-41,hour:'dusk',sun:[-118,3]},water:[.10,.45,.62],wash:[1.15,1.15,1.3],wet:['mosaic','basin'],cubes:[{at:[1,0,4.2],lo:[-17,-19,0],hi:[19.5,19,14.5]}],pick:all,people:crowd(AQUA),floor:(x,y,z)=>z,exp:1.35,start:{at:[-8.6,-1.3,1.68],look:[12,0,4.6]},stops:AQUA_STOPS},
+ cabin:{crisp:512,sky:{k:2.6,sea:-29.1,hour:'gold',sun:[14,15]},cubes:[{at:[4.3,-.35,1.3],lo:[0,-1.52,0],hi:[6.35,1.52,2.18]},{at:[7.2,0,1.3],lo:[6.4,-1.55,-.02],hi:[8.1,1.55,2.23]}],pick:e=>e.x>6.4?[1,0]:[0,1],people:[],floor:(x,y,z)=>z,exp:1,start:{at:[1.7,.25,0],look:[7.4,.1,1.2]},stops:CABIN_STOPS},
+ pearl:{sky:{k:5.5,sea:-12.6,hour:'day'},crisp:512,split:[13,18],cubes:[{at:[0,-11,3.0],lo:[-13,-26.6,0],hi:[13,1,8.25]},{at:[25.5,-14.6,2.2],lo:[13,-26.6,0],hi:[38,13.1,6.5]},{at:[-25.5,-15.0,2.2],lo:[-38,-26.6,0],hi:[-13,13.1,6.5]},{at:[17,7,5.3],lo:[8.6,-1,3.6],hi:[28,13.1,6.5]},{at:[-19,6,5.3],lo:[-30,-1,3.6],hi:[-9,13.1,6.5]}],
+  pick:e=>e.y>4.4&&-e.z>1&&Math.abs(e.x)>8.6?(e.x>0?[3,1]:[4,2]):[0,e.x>=0?1:2], people:PEARL, floor:(x,y,z)=>z, exp:.46, start:{at:[-7.6,-13.3,0],look:[.4,-1.0,3.9]}, stops:PEARL_STOPS},
+};

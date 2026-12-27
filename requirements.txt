@@ -1,0 +1,12 @@
+bpy==5.3.1
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0
+pyoidn==2.5.1.0
+oidn==0.2.1
+tbb==2023.3.0
+xatlas==0.0.11
+mapbox_earcut==2.1.0
+shapely==2.2.0
+meshoptimizer==0.2.30a0
+fonttools==4.69.1

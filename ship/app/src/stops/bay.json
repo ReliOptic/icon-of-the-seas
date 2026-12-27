@@ -1,0 +1,106 @@
+[
+ {
+  "n": "The pool",
+  "w": "Over 40,000 gallons, the largest pool at sea, open from 9 a.m. to 10 p.m.",
+  "src": [
+   "Royal Caribbean",
+   "https://www.royalcaribbean.com/guides/the-ultimate-family-vacation-pools-on-icon-of-the-seas"
+  ],
+  "at": [
+   -15.4,
+   -7.0,
+   0
+  ],
+  "look": [
+   -6.0,
+   0,
+   0.1
+  ]
+ },
+ {
+  "n": "Loungers in the water",
+  "w": "Set in the shallow end, so you lie half in the pool",
+  "src": [
+   "Royal Caribbean",
+   "https://www.royalcaribbean.com/guides/the-ultimate-family-vacation-pools-on-icon-of-the-seas"
+  ],
+  "at": [
+   -17.7,
+   1.6,
+   0
+  ],
+  "look": [
+   -14.2,
+   0,
+   0.15
+  ]
+ },
+ {
+  "n": "Whirlpool",
+  "w": "Raised above the deck, to look out over the water",
+  "src": [
+   "Royal Caribbean",
+   "https://www.royalcaribbean.com/guides/the-ultimate-family-vacation-pools-on-icon-of-the-seas"
+  ],
+  "at": [
+   -19.4,
+   10.6,
+   0
+  ],
+  "look": [
+   -22.6,
+   11.2,
+   1.0
+  ]
+ },
+ {
+  "n": "Chill Island",
+  "w": "Three decks, with four of the ship’s seven pools",
+  "src": [
+   "CruiseMapper",
+   "https://www.cruisemapper.com/ships/Icon-Of-The-Seas-2110"
+  ],
+  "at": [
+   -4.6,
+   7.9,
+   0
+  ],
+  "look": [
+   5.0,
+   13.3,
+   4.4
+  ]
+ },
+ {
+  "n": "The Lime and Coconut",
+  "w": "One of four on board, set by the pool",
+  "src": [
+   "Royal Caribbean",
+   "https://www.royalcaribbean.com/guides/the-ultimate-family-vacation-pools-on-icon-of-the-seas"
+  ],
+  "at": [
+   14.8,
+   6.9,
+   0
+  ],
+  "look": [
+   16.6,
+   1.0,
+   1.4
+  ]
+ },
+ {
+  "n": "Afternoon",
+  "w": "Towels, a paperback, and nowhere to be",
+  "at": [
+   13.2,
+   -7.4,
+   0
+  ],
+  "look": [
+   9.2,
+   -9.8,
+   0.6
+  ]
+ }
+]

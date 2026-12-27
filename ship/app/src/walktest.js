@@ -1,0 +1,5 @@
+import * as THREE from 'three'; import {Hall,U} from './hall.js'; import {HALLS} from './halls.js';
+const cv=document.querySelector('canvas'), gl=new THREE.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'}); gl.outputColorSpace=THREE.LinearSRGBColorSpace; const q=new URLSearchParams(location.search); gl.setPixelRatio(+q.get('r')||1); gl.setSize(innerWidth,innerHeight,false);
+const hall=new Hall(gl); window.H=hall; window.U=U;
+window.go=(p,l,fov,t=3)=>{ const e=new THREE.Vector3(p[0],p[2],-p[1]), d=[l[0]-p[0],l[1]-p[1],l[2]-p[2]]; hall.look(e,Math.atan2(d[1],d[0])*180/Math.PI,Math.atan2(d[2],Math.hypot(d[0],d[1]))*180/Math.PI,fov,innerWidth/innerHeight); hall.render(1,t,+q.get('e')||HALLS[q.get('h')||'pearl'].exp||1); };
+const t0=performance.now(); const h=await hall.load(q.get('h')||'pearl',HALLS[q.get('h')||'pearl']); const t1=performance.now(); await h.crowd; hall.show(h); window.ms=[t1-t0,performance.now()-t1]; window.info=()=>gl.info.render; window.ready=1;
